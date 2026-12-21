@@ -1,0 +1,17 @@
+{
+  "name": "shop-api",
+  "version": "1.0.0",
+  "description": "A shop application backend side",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^6.0.1"
+  }
+}
