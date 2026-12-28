@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    // what Node 26 runs, and how it loads files
+    "target": "es2024",
+    "lib": ["es2024"],
+    "module": "nodenext",
+    "types": ["node"],
+
+    // where the code is, where the build goes
+    "rootDir": "src",
+    "outDir": "dist",
+    "sourceMap": true,
+
+    // the strict checks
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+
+    // imports: write './config/env.ts', the build makes it .js
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
