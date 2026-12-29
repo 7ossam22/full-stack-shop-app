@@ -1,15 +1,27 @@
 import type { AppDeps } from "./app.ts";
 import type { Config } from "./config/env.ts";
+import { ProductsController } from "./modules/products/product.controller.ts";
+import type { IProducts } from "./modules/products/product.interface.ts";
+import { ProductsService } from "./modules/products/product.service.ts";
+import { ProductsStub } from "./modules/products/product.stub.ts";
 import { createLogger } from "./shared/logger.ts";
 
-// the composition root: builds every object once
-// and hands each one what it needs
 export function buildDependencies(config: Config): AppDeps {
   const logger = createLogger(config);
+  const products: IProducts = new ProductsStub();
+  const productsService = new ProductsService(products);
+  const productsController = new ProductsController(productsService);
+  return { logger, productsController };
+}
 
-  // repositories: the ONE place that picks an implementation
-  // services: each gets its repositories through its constructor
-  // controllers: each gets its service
-
-  return { logger };
+function pickImplementation<T>({
+  stub,
+  provider,
+  stubOverride = false,
+}: {
+  stub: () => T;
+  provider: () => T;
+  stubOverride?: boolean;
+}): T {
+  return stubOverride ? stub() : provider();
 }
