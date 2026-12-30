@@ -7,6 +7,7 @@ import { productRoutes } from "./modules/products/product.routes.ts";
 import { CategoriesController } from "./modules/categories/categories.controller.ts";
 import { categoriesRoute } from "./modules/categories/categories.routes.ts";
 import cors from "cors";
+import path from "node:path";
 export type AppDeps = {
   logger: Logger;
   productsController: ProductsController;
@@ -20,6 +21,10 @@ export function createApp(dep: AppDeps): Express {
   app.use(pinoHttp({ logger: dep.logger })); // one log line per request, with an id
   app.use(express.json());
   app.use(cors());
+  app.use(
+    "/images",
+    express.static(path.join(import.meta.dirname, "..", "public", "images")),
+  );
   app.get("/health", (_req, res) => {
     res.json({ ok: true });
   });

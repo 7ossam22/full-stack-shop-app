@@ -13,7 +13,10 @@ import { createLogger } from "./shared/logger.ts";
 export function buildDependencies(config: Config): AppDeps {
   const logger = createLogger(config);
   const products: IProducts = new ProductsStub();
-  const productsService = new ProductsService(products);
+  const productsService = new ProductsService(
+    products,
+    `${config.PUBLIC_URL}/images`,
+  );
   const productsController = new ProductsController(productsService);
 
   const categories: ICategory = new CategoriesStub();

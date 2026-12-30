@@ -8,6 +8,7 @@ export function buildTestApp(): Express {
     NODE_ENV: "test",
     PORT: "8000",
     LOG_LEVEL: "error",
+    PUBLIC_URL: "http://localhost:8000",
   });
   return createApp(buildDependencies(config));
 }

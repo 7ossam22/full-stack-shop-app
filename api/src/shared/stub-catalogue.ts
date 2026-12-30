@@ -17,7 +17,7 @@ export const PRODUCTS: readonly ProductModel[] = [
     description: "Open-back, reference sound for long sessions.",
     price: 4999,
     categoryIds: ["electronics", "gaming"],
-    imageUrl: null,
+    image: "headphones.jpg",
     rating: 4.8,
   },
   {
@@ -26,7 +26,7 @@ export const PRODUCTS: readonly ProductModel[] = [
     description: "Heart rate, sleep and workouts on your wrist.",
     price: 7450,
     categoryIds: ["electronics", "sports", "fashion"],
-    imageUrl: null,
+    image: "smartwatch.jpg",
     rating: 4.6,
   },
   {
@@ -35,7 +35,7 @@ export const PRODUCTS: readonly ProductModel[] = [
     description: "Stainless steel, with a proper steam wand.",
     price: 18900,
     categoryIds: ["home", "electronics"],
-    imageUrl: null,
+    image: "espresso.jpg",
     rating: 4.9,
   },
   {
@@ -44,7 +44,7 @@ export const PRODUCTS: readonly ProductModel[] = [
     description: "UV400 lenses in a classic frame.",
     price: 950,
     categoryIds: ["fashion"],
-    imageUrl: null,
+    image: "sunglasses.jpg",
     rating: 4.3,
   },
   {
@@ -53,7 +53,7 @@ export const PRODUCTS: readonly ProductModel[] = [
     description: "A facsimile edition of a printing landmark.",
     price: 640,
     categoryIds: ["books"],
-    imageUrl: null,
+    image: "novel.jpg",
     rating: 4.9,
   },
 ];

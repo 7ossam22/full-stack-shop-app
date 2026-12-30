@@ -12,6 +12,10 @@ const EnvSchema = z.object({
   LOG_LEVEL: z
     .enum(["fatal", "error", "warn", "info", "debug", "trace"])
     .default("info"),
+  PUBLIC_URL: z.url({
+    protocol: /^https?$/,
+    error: "must be the API's address, such as http://localhost:8000",
+  }),
 });
 
 export type Config = z.infer<typeof EnvSchema>;

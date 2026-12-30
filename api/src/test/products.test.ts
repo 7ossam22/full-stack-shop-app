@@ -23,7 +23,7 @@ describe("GET /api/products", () => {
       description: "Stainless steel, with a proper steam wand.",
       price: 18900,
       categoryIds: ["home", "electronics"],
-      imageUrl: null,
+      imageUrl: "http://localhost:8000/images/espresso.jpg",
       rating: 4.9,
     });
   });
@@ -44,5 +44,15 @@ describe("GET /api/products", () => {
     );
     expect(result.statusCode).toBe(400);
     expect(result.body).toMatchObject({ error: { code: "VALIDATION_ERROR" } });
+  });
+  it("gives every product a full photo address and hides the file name", async () => {
+    const result = await request(app).get("/api/products");
+    expect(result.statusCode).toBe(200);
+    for (const product of result.body) {
+      expect(product.imageUrl).toMatch(
+        /^http:\/\/localhost:8000\/images\/.+\.jpg$/,
+      );
+      expect(product).not.toHaveProperty("image");
+    }
   });
 });
