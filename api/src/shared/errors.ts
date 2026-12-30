@@ -20,3 +20,9 @@ export class NotFoundError extends AppError {
     super(404, "NOT_FOUND", `${what} not found`);
   }
 }
+
+export class ValidationError extends AppError {
+  constructor(what: string) {
+    super(400, "VALIDATION_ERROR", `${what}`);
+  }
+}

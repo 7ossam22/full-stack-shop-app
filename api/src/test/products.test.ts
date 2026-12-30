@@ -32,4 +32,17 @@ describe("GET /api/products", () => {
     expect(result.statusCode).toBe(404);
     expect(result.body).toMatchObject({ error: { code: "NOT_FOUND" } });
   });
+  it("answers 400 when categoryId is empty", async () => {
+    const result = await request(app).get("/api/products?categoryId=");
+    expect(result.statusCode).toBe(400);
+    expect(result.body).toMatchObject({ error: { code: "VALIDATION_ERROR" } });
+  });
+
+  it("answers 400 when categoryId is given twice", async () => {
+    const result = await request(app).get(
+      "/api/products?categoryId=fashion&categoryId=home",
+    );
+    expect(result.statusCode).toBe(400);
+    expect(result.body).toMatchObject({ error: { code: "VALIDATION_ERROR" } });
+  });
 });

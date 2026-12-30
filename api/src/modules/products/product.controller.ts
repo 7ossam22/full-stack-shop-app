@@ -1,5 +1,8 @@
 import type { RequestHandler } from "express";
 import type { ProductsService } from "./product.service.ts";
+import { ProductsQuery } from "./product.schemas.ts";
+import z from "zod";
+import { ValidationError } from "../../shared/errors.ts";
 
 export class ProductsController {
   private readonly service: ProductsService;
@@ -10,9 +13,9 @@ export class ProductsController {
 
   // GET /products?categoryId=electronics
   getAllProducts: RequestHandler = async (req, res) => {
-    const raw = req.query.categoryId;
-    const categoryId = typeof raw === "string" ? raw : undefined;
-    const result = await this.service.getAllProducts({ categoryId });
+    const query = ProductsQuery.safeParse(req.query);
+    if (!query.success) throw new ValidationError(z.prettifyError(query.error));
+    const result = await this.service.getAllProducts(query.data);
     res.json(result);
   };
 
