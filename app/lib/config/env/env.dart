@@ -12,12 +12,12 @@ class Env {
   /// true: the stub's sample catalogue. false: your Express API (the providers).
   static const bool useStub = bool.fromEnvironment(
     'USE_STUB',
-    defaultValue: true,
+    defaultValue: false,
   );
 
   /// Where the Express API lives.
   static const String baseUrl = String.fromEnvironment(
     'API_URL',
-    defaultValue: 'http://localhost:3000/api/',
+    defaultValue: 'http://localhost:8000/api',
   );
 }

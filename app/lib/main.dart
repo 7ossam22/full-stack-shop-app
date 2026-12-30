@@ -2,10 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop/config/env/env.dart';
 import 'package:shop/utils/dependency_injection/di.dart';
+import 'package:shop/utils/router/router.dart';
 
 import 'common/theme/theme/theme.dart';
 import 'cubit/theme/theme_cubit.dart';
-import 'ui/home/home_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,13 +22,13 @@ class MyApp extends StatelessWidget {
       create: (_) => ThemeCubit(),
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (BuildContext context, ThemeMode themeMode) {
-          return MaterialApp(
+          return MaterialApp.router(
             debugShowCheckedModeBanner: false,
             title: Env.kAppName,
             theme: _themeData(MainTheme.light, Brightness.light),
             darkTheme: _themeData(MainTheme.dark, Brightness.dark),
             themeMode: themeMode,
-            home: const HomeScreen(),
+            routerConfig: AppRouter.router,
           );
         },
       ),

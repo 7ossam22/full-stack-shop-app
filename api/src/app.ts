@@ -6,7 +6,7 @@ import type { ProductsController } from "./modules/products/product.controller.t
 import { productRoutes } from "./modules/products/product.routes.ts";
 import { CategoriesController } from "./modules/categories/categories.controller.ts";
 import { categoriesRoute } from "./modules/categories/categories.routes.ts";
-
+import cors from "cors";
 export type AppDeps = {
   logger: Logger;
   productsController: ProductsController;
@@ -19,6 +19,7 @@ export function createApp(dep: AppDeps): Express {
   app.disable("x-powered-by"); // don't tell strangers it's Express
   app.use(pinoHttp({ logger: dep.logger })); // one log line per request, with an id
   app.use(express.json());
+  app.use(cors());
   app.get("/health", (_req, res) => {
     res.json({ ok: true });
   });
